@@ -14,7 +14,7 @@ function App() {
 
   const handleFormSubmit = (data) => {
     try {
-      // check numeric fields are parsed as numbers or not
+     
       const formattedData = {
         ...data,
         age: parseInt(data.age),
@@ -26,14 +26,14 @@ function App() {
       };
       
       if (editingIndex !== null) {
-        // Update existing student
+        
         setStudents(prev => prev.map((student, i) => 
           i === editingIndex ? formattedData : student
         ));
         setEditingIndex(null);
         showMessage("Student record updated successfully!");
       } else {
-        // Add new student
+       
         setStudents(prev => [...prev, formattedData]);
         showMessage("New student record added successfully!");
       }
@@ -61,12 +61,11 @@ function App() {
     setShowModal(false);
   };
 
-  // Filter students based on search term and division filter
   const filteredStudents = students.filter(student => {
-    // Check if name includes search term
+   
     const nameMatches = student.studentName.toLowerCase().includes(searchTerm.toLowerCase());
     
-    // Calculate division for filtering
+   
     const total = student.Mark1 + student.Mark2 + student.Mark3 + student.Mark4 + student.Mark5;
     const percentage = (total / 500) * 100;
     let division;
@@ -76,7 +75,6 @@ function App() {
     else if (percentage >= 33) division = 'Third Division';
     else division = 'Fail';
     
-    // Check if division matches filter
     const divisionMatches = !divisionFilter || division === divisionFilter;
     
     return nameMatches && divisionMatches;

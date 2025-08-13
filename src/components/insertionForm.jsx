@@ -102,8 +102,6 @@ function StudentForm({ onSubmit, initialData = null, isEditing = false, onCancel
     e.preventDefault();
     try {
 
-      //check form data valide or not before sumition
-
       const validatedData = studentSchema.parse(formData);
       console.log("Form submitted with data:", validatedData);
 
